@@ -12,14 +12,21 @@ SD カードに img を書き込み、USB メモリを挿して電源を入れ�
 
 版：v0.2.1
 
+## ダウンロード
+
+| 機種 | img | microSD |
+|---|---|---|
+| Raspberry Pi 3 Model B+ | [paralloop-v0.2.1-pi3.img.xz](https://github.com/m-miyaji/paralloop/releases/download/v0.2.1/paralloop-v0.2.1-pi3.img.xz)（298MB） | 4GB 以上 |
+| Raspberry Pi 5 | [paralloop-v0.2.1-pi5.img.xz](https://github.com/m-miyaji/paralloop/releases/download/v0.2.1/paralloop-v0.2.1-pi5.img.xz)（736MB） | 8GB 以上 |
+
+チェックサム：[SHA256SUMS](https://github.com/m-miyaji/paralloop/releases/download/v0.2.1/SHA256SUMS)。GPL などのソースコードと前の版は [Releases](https://github.com/m-miyaji/paralloop/releases) にあります。
+
 ## 使い方
 
-1. [Releases](https://github.com/m-miyaji/paralloop/releases) から機種に合った img をダウンロードし、Raspberry Pi Imager の「Use custom」で microSD に書き込みます。
-   - Raspberry Pi 3 Model B+：`paralloop-v0.2.1-pi3.img.xz`（4GB 以上の microSD）
-   - Raspberry Pi 5：`paralloop-v0.2.1-pi5.img.xz`（8GB 以上の microSD）
+1. 機種に合った img をダウンロードし（上の「ダウンロード」）、microSD に書き込みます。
 2. 映像を USB メモリ（FAT32 / exFAT）のいちばん上の階層に入れます（下の「映像の条件」）。
 3. USB メモリを、親機は**上の口**、子機は**下の口**に挿します（下の「親機と子機」）。
-4. 全台を同じハブ（またはルーター）に LAN ケーブルでつなぎます。HDMI で出力先（モニターやプロジェクター）をつなぎ、**出力先の電源を入れてから**、Raspberry Pi の電源を入れます。
+4. 全台を同じハブ（またはルーター）に LAN ケーブルでつなぎます。ルーターやインターネットはなくても動きます（ハブだけ、または 2 台を LAN ケーブルで直結）。HDMI で出力先（モニターやプロジェクター）をつなぎ、**出力先の電源を入れてから**、Raspberry Pi の電源を入れます。
 
 親機は起動後に約15秒待ってから再生を始め、そのあいだに起動した子機も一緒に頭から始まります。あとから起動した子機は、途中から合流します。
 
@@ -33,13 +40,15 @@ SD カードに img を書き込み、USB メモリを挿して電源を入れ�
 | 大きさ | 1920x1080 まで | 3840x2160 まで |
 | fps | 60 まで | 60 まで |
 | 確認したビットレート | 20Mbps まで | 60Mbps まで |
-| 拡張子 | .mp4 .mov .mkv .m4v | 同じ |
+| 拡張子 | .mp4 .mov（確認済み）。.mkv .m4v は受け付けるが未確認 | 同じ |
+| 音声 | AAC か MP3（確認済み）。音声なしも可 | 同じ |
 
 - Pi 5 は H.264 を、3B+ は H.265 を再生しません。混在させるときは、機種ごとに書き出し分けてください。
 - 全台の映像を同じ長さにしてください。長さが違うときは、親機の長さに合わせて子機が頭に戻ります（短い子機は最後のコマで待ち、長い子機は途中で切られます）。
 - 縦長の映像は再生しません。90度回して横長で書き出し、出力先を縦に置いてください。
 - フレームレートは固定（CFR）で書き出してください。可変フレームレート（スマホで撮った映像に多い）は確かめていません。
 - USB メモリに複数の映像があるときは、名前順で最初の1本を再生します。ドットで始まる名前のファイルは無視します。
+- 音声は AAC か MP3 にしてください。ALAC（Apple Lossless）だと、Pi 5 の映像がほかの機体より約 150ms（60fps で 9〜10 コマ）遅れます。ほかの音声の形式は確かめていません。
 - 音声なしの映像も再生します。音量は固定です。
 
 ## 親機と子機

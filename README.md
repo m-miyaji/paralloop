@@ -12,14 +12,21 @@ Write the image to a microSD card, plug in a USB drive, and power on.
 
 Version: v0.2.1
 
+## Download
+
+| Model | Image | microSD |
+|---|---|---|
+| Raspberry Pi 3 Model B+ | [paralloop-v0.2.1-pi3.img.xz](https://github.com/m-miyaji/paralloop/releases/download/v0.2.1/paralloop-v0.2.1-pi3.img.xz) (298 MB) | 4GB or larger |
+| Raspberry Pi 5 | [paralloop-v0.2.1-pi5.img.xz](https://github.com/m-miyaji/paralloop/releases/download/v0.2.1/paralloop-v0.2.1-pi5.img.xz) (736 MB) | 8GB or larger |
+
+Checksums: [SHA256SUMS](https://github.com/m-miyaji/paralloop/releases/download/v0.2.1/SHA256SUMS). Source code of the GPL software and older versions: [Releases](https://github.com/m-miyaji/paralloop/releases).
+
 ## How to use
 
-1. Download the image for your model from [Releases](https://github.com/m-miyaji/paralloop/releases) and write it to a microSD card with Raspberry Pi Imager ("Use custom").
-   - Raspberry Pi 3 Model B+: `paralloop-v0.2.1-pi3.img.xz` (microSD 4GB or larger)
-   - Raspberry Pi 5: `paralloop-v0.2.1-pi5.img.xz` (microSD 8GB or larger)
+1. Download the image for your model (see "Download") and write it to a microSD card.
 2. Put the video in the top folder of a USB drive (FAT32 or exFAT). See "Video requirements".
 3. Plug the USB drive into the **upper port** for the conductor, or the **lower port** for an ensemble player. See "Conductor and ensemble".
-4. Connect all players to the same switch (or router) with Ethernet cables. Connect the HDMI displays (monitors or projectors) and **turn them on first**, then power on the Raspberry Pis.
+4. Connect all players to the same switch (or router) with Ethernet cables. No router or internet is needed: a plain switch, or a direct cable between two players, also works. Connect the HDMI displays (monitors or projectors) and **turn them on first**, then power on the Raspberry Pis.
 
 The conductor waits about 15 seconds after booting, then starts playback. Ensemble players that boot within that time start together from the beginning. Players that boot later join in mid-playback.
 
@@ -33,13 +40,15 @@ Use the same image version on all players.
 | Size | up to 1920x1080 | up to 3840x2160 |
 | Frame rate | up to 60 fps | up to 60 fps |
 | Tested bitrate | up to 20 Mbps | up to 60 Mbps |
-| File types | .mp4 .mov .mkv .m4v | same |
+| File types | .mp4 .mov (tested); .mkv .m4v are accepted but not tested | same |
+| Audio | AAC or MP3 (tested); no audio is fine | same |
 
 - Pi 5 does not play H.264, and the 3B+ does not play H.265. When you mix models, export the video separately for each model.
 - Make all videos the same length. If the lengths differ, ensemble players follow the conductor's length: a shorter video waits on its last frame, and a longer video is cut off.
 - Portrait videos are not played. Rotate the video 90°, export it as landscape, and turn the display to portrait.
 - Export with a constant frame rate (CFR). Variable frame rate videos (common with phone footage) have not been tested.
 - If the drive has more than one video, the first one in name order is played. Files whose names start with a dot are ignored.
+- Use AAC or MP3 audio. With ALAC (Apple Lossless) the Pi 5 picture lags about 150 ms (9–10 frames at 60 fps) behind the other players. Other audio formats have not been tested.
 - Videos without audio also play. The volume is fixed.
 
 ## Conductor and ensemble

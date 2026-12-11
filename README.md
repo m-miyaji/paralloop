@@ -116,6 +116,12 @@ This password is public. While SSH is enabled, do not connect the player to a ne
 
 Please open an [issue](https://github.com/m-miyaji/paralloop/issues). Include the model, image version, video format (codec, size, frame rate), what happened, and a photo of the 4-second startup screen or the message.
 
+## Source code
+
+- `player/`: the player (Python 3, standard library only). In the images it is in `/opt/paralloop`.
+- `system/`: scripts that make the images (for advanced users).
+- The source code of the other software in the images (GPL and others) is in the [Releases](https://github.com/m-miyaji/paralloop/releases).
+
 ## License
 
 paralloop itself is licensed under the MIT License (`LICENSE`).

@@ -116,6 +116,12 @@ SSH は切ってあります。microSD の boot の区画（3B+ は `boot`、Pi 
 
 [Issues](https://github.com/m-miyaji/paralloop/issues) で受け付けています。機種、img の版、映像の形式（コーデック・大きさ・fps）、症状、起動時の4秒の表示やメッセージの写真を添えてください。
 
+## ソースコード
+
+- `player/`：再生のプログラム（Python 3 の標準ライブラリだけ）。img の中では `/opt/paralloop` にあります。
+- `system/`：img を作るためのスクリプト（上級者向け）。
+- img に入っているほかのソフト（GPL など）のソースコードは、[Releases](https://github.com/m-miyaji/paralloop/releases) にあります。
+
 ## ライセンス
 
 paralloop 自身は MIT ライセンスです（`LICENSE`）。

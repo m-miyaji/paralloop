@@ -1,0 +1,21 @@
+__pycache__/
+*.pyc
+.DS_Store
+._*
+# large / generated files (kept outside the repository)
+*.img
+*.img.gz
+*.img.xz
+*.zip
+*.deb
+*.tar
+*.tar.gz
+*.tar.xz
+*.mp4
+*.mov
+*.MOV
+*.mkv
+*.log
+# GPL sources and image dumps are kept outside the repository
+sources/
+gpl_sources/
